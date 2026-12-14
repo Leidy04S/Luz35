@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Luz 35 comparte la agenda pública y los espacios privados en una sola página. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Luz 35 · Estudio fotográfico</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <strong class="marca"><i></i>Luz 35</strong>
+  <nav aria-label="Secciones">
+    <button id="agenda">Horarios</button>
+    <button id="mias" hidden>Mis reservas</button>
+    <button id="demo" hidden>Demostración</button>
+  </nav>
+  <button id="sesion">Iniciar sesión ↗</button>
+</header>
+<main>
+  <!-- La fotografía se descarga del contenedor, incluso sin internet. -->
+  <section id="portada">
+    <div><small>ESTUDIO FOTOGRÁFICO</small>
+      <h1>Reserva <br>tu <em>sesión.</em></h1>
+      <p>Elige un horario y guarda el estudio para ti.</p>
+    </div>
+    <figure>
+      <img src="camara.png" alt="Cámara analógica y rollo de película bajo la luz del sol">
+      <figcaption>LUZ 35 &nbsp; / &nbsp; FILM &nbsp; 400 <span>01 &nbsp; ▶</span></figcaption>
+    </figure>
+  </section>
+  <section class="panel">
+    <div class="fila"><h2 id="titulo">Horarios disponibles</h2>
+      <button id="crear" class="accion" hidden>+ Crear horario</button>
+    </div>
+    <p id="ayuda">Hora de Ecuador continental (UTC−5)</p>
+    <div id="calendario">
+      <div class="fila"><b id="mes"></b><div>
+        <button id="anterior" aria-label="Días anteriores">←</button>
+        <button id="siguiente" aria-label="Días siguientes">→</button>
+      </div></div>
+      <div id="dias"></div>
+    </div>
+    <div id="lista" aria-live="polite"></div>
+    <output id="resultado"></output>
+  </section>
+</main>
+<footer>LUZ 35 &nbsp; ✳ &nbsp; ESTUDIO FOTOGRÁFICO</footer>
+<!-- El diálogo nativo mantiene el foco, admite Escape y sirve para confirmar acciones. -->
+<dialog id="ventana" aria-labelledby="pregunta">
+  <button id="cerrar" aria-label="Cerrar">×</button>
+  <h2 id="pregunta"></h2>
+  <p id="detalle"></p>
+  <form id="formulario">
+    <div id="campos"></div>
+    <p id="error" role="alert"></p>
+    <button id="aceptar" class="accion"></button>
+  </form>
+  <button id="alternar"></button>
+</dialog>
+<div id="aviso" role="status"></div>
+</body>
+</html>

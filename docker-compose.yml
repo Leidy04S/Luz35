@@ -1,0 +1,83 @@
+# Identificamos el proyecto sin depender del nombre de la carpeta.
+name: luz35
+
+# Damos tiempo a cada componente para iniciar antes de marcarlo como fallido.
+x-salud: &salud
+  interval: 5s
+  timeout: 5s
+  retries: 12
+  start_period: 10s
+
+# EXPO-02 3.2 · Docker
+# Compose inicia cinco servicios. Nginx sirve la página y envía las peticiones a FastAPI.
+# La API espera a PostgreSQL. Prometheus consulta las métricas y Jaeger recibe las trazas.
+services:
+  # Los archivos SQL se ejecutan en orden al crear la base por primera vez.
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-luz35}
+      POSTGRES_USER: ${POSTGRES_USER:-luz35}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-solo_demo_local}
+      TZ: America/Guayaquil
+    volumes:
+      - datos:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d:ro
+      - ./scripts:/pruebas:ro
+    healthcheck:
+      <<: *salud
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+
+  # La API espera hasta que PostgreSQL acepte conexiones.
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB:-luz35}
+      PGUSER: ${POSTGRES_USER:-luz35}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-solo_demo_local}
+      PGTZ: America/Guayaquil
+      # Si no se define, al iniciar se genera una clave aleatoria.
+      JWT_SECRET: ${JWT_SECRET:-}
+    volumes:
+      - ./scripts:/pruebas:ro
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      <<: *salud
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/salud', timeout=4)"]
+
+  # La portada se sirve desde Nginx.
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:80"]
+    healthcheck:
+      <<: *salud
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+
+  # Preparamos la consulta de métricas y trazas para la fase de observabilidad.
+  prometheus:
+    image: prom/prometheus:v3.3.1
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+    healthcheck:
+      <<: *salud
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/ready"]
+
+  jaeger:
+    build: ./jaeger
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports: ["127.0.0.1:16686:16686"]
+    healthcheck:
+      <<: *salud
+      test: ["CMD", "/busybox", "wget", "-qO-", "http://127.0.0.1:14269/"]
+
+volumes:
+  # EXPO-13 [ACID - Durabilidad] El volumen conserva los datos confirmados al recrear el contenedor.
+  # PostgreSQL guarda sus archivos en el volumen datos. Al recrear el contenedor, Docker
+  # vuelve a montar ese volumen en la misma ruta y PostgreSQL puede leer las reservas.
+  datos:

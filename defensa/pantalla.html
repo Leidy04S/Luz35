@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Panel local de exposición. Las respuestas y el código se escriben como texto. -->
+<html lang="es">
+<meta charset="utf-8">
+<title>Luz 35 · Defensa en vivo</title>
+<style>
+/* El panel usa los colores del estudio y deja espacio para las evidencias. */
+body { background:#faf6ec; color:#173d34; margin:0; font:clamp(16px,1.5vw,25px)/1.45 Arial }
+body:before { content:""; position:fixed; right:-12vw; top:-15vw; border-radius:50%; width:40vw; height:40vw; background:#f3e4cf; z-index:-1 }
+main { margin:4vh auto 75px; width:88vw }
+header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #173d3440; padding-bottom:1em }
+strong { font:bold 1.6em Georgia }
+#seccion { color:#993614; font:bold .87em monospace }
+h1 { font:normal clamp(30px,4vw,72px)/1.05 Georgia; letter-spacing:-.04em; margin:.6em 0 .3em }
+p { margin:.8em 0; max-width:85ch }
+pre { padding:1.2em; background:#14382f; color:#fffae9; font:clamp(14px,1.25vw,22px)/1.45 Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; border-radius:15px; max-height:49vh; overflow:auto }
+pre:empty { display:none }
+/* La cabecera de cada recorte permanece separada del código, incluso con dos archivos. */
+.fuente main { margin-top:3vh; width:91vw }
+.fuente header { padding-bottom:.55em }
+.fuente h1 { font-size:clamp(30px,3.55vw,64px); margin:.42em 0 .26em }
+.fuente p { margin:.45em 0 .9em; max-width:100% }
+#archivos { display:grid; gap:1.7vh; font:clamp(16px,1.45vw,27px)/1.42 Consolas,monospace }
+article { border-radius:14px; background:#102c29; padding-bottom:.7em; box-shadow:0 5px 14px #173d341c; overflow:hidden }
+.ruta { font:bold clamp(16px,1.55vw,28px)/1.2 Consolas,monospace; padding:.65em 1em; display:flex; align-items:center; gap:.85em; background:#214841; color:#fff9e9; margin-bottom:.6em }
+.ruta b { color:#ffcca0; font-size:.84em; border:1px solid #ffa87777; border-radius:5px; padding:.24em .5em }
+.ruta small { margin-left:auto; color:#d3e7dc; font:normal .77em Arial }
+.fila { display:grid; grid-template-columns:4.1em 1fr; color:#f7faf4; padding-right:1em }
+.fila i { color:#a4beb3; font-style:normal; border-right:1px solid #42605a; margin-right:.9em; padding-right:.75em; text-align:right }
+.fila code { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; min-width:0 }
+.fila .cadena { color:#ffcf92 }
+.fila .clave { color:#8deadd; font-weight:bold }
+.fila .llamada { color:#abd6ff }
+.fila .nota { color:#b1cbb4 }
+.salto { border-top:1px dashed #617770; margin:.3em 1em }
+</style>
+<main>
+<header><strong>✳ Luz 35</strong><span id="seccion"></span></header>
+<h1></h1><p></p><pre id="salida"></pre><section id="archivos"></section>
+</main>
+<script src="visor.js"></script>
+</html>

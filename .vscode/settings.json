@@ -1,0 +1,5 @@
+{
+  "search.exclude": {
+    "**/GUIA_EXPOSICION.md": true
+  }
+}

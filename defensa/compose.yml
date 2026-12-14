@@ -1,0 +1,14 @@
+# Cada ensayo usa la misma aplicación con una base y unos puertos independientes.
+# Las imágenes locales se preparan con docker compose build desde Luz35.
+services:
+  frontend:
+    image: luz35-frontend
+    ports: !override ["127.0.0.1:13000:80"]
+  backend:
+    image: luz35-backend
+    ports: !override ["127.0.0.1:18000:8000"]
+  prometheus:
+    ports: !override ["127.0.0.1:19090:9090"]
+  jaeger:
+    image: luz35-jaeger
+    ports: !override ["127.0.0.1:26686:16686"]

@@ -1,0 +1,22 @@
+# Material de clase y enunciado local del examen
+/ejemplos_clase/
+/API_distribuidas/
+/clase API/
+/DOCKER/
+/Matriculas/
+/Oauth/
+/parcial1_chat_sockets (1)/
+/practica-autenticacion-keycloak/
+/Principios_ACID/
+/S07-clases/
+/sistema-banco-sin-acid/
+/clase_crear_conexiones.docx
+/Examen_práctico_conjunta2.pdf
+
+# Configuración privada y archivos generados por Python
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+/defensa/node_modules/

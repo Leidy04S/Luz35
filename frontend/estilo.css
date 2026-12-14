@@ -1,0 +1,75 @@
+/* Papel cálido, tinta verde y naranja de película fotográfica. */
+:root { --tinta:#173d34; --rojo:#a63b18; --papel:#faf6ec; --linea:#ddd9cb }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; color:var(--tinta); background:var(--papel); font:16px/1.45 Arial,sans-serif }
+body::before,body::after { content:""; position:fixed; width:44vw; aspect-ratio:1; border-radius:50%; background:#f4e7d6; top:16%; left:-30vw; z-index:-1 }
+body::after { top:55%; left:74%; background:#e6ebdf; border-radius:58% 42% 40% 60% }
+header,main,footer { width:min(1110px,91%); margin:auto }
+header,.fila,nav,.marca,figcaption,.turno,.acciones { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { padding:20px 0; border-bottom:1px solid #173d343d }
+.marca { font:bold 38px Georgia; letter-spacing:-2px }
+.marca i { width:35px; height:35px; border-radius:50%; background:repeating-conic-gradient(var(--rojo) 0 24deg,transparent 24deg 30deg); mask:radial-gradient(transparent 22%,black 24%) }
+button,input { font:inherit; color:inherit }
+button { background:none; border:0; border-radius:30px; padding:11px 17px; font-weight:600; cursor:pointer; transition:background .16s }
+button:hover { background:#e6e7db }
+button:focus-visible,input:focus-visible { outline:3px solid #dd762f; outline-offset:3px }
+button:disabled { opacity:.48; cursor:default }
+nav button[aria-pressed=true] { text-decoration:underline 2px var(--rojo); text-underline-offset:7px }
+#sesion,.accion,#dias .elegido { background:var(--tinta); color:white }
+.accion { background:var(--rojo) }
+.accion:hover,#sesion:hover { background:#572a1d }
+/* El marco oscuro y la numeración evocan una tira de negativos. */
+#portada { padding:44px 2% 42px; display:grid; align-items:center; grid-template-columns:46% 54% }
+small,figcaption,footer { font: bold 12px monospace; letter-spacing:2px }
+small,em { color:var(--rojo) }
+h1,h2,p,figure { margin:0 }
+h1,h2 { font:normal clamp(64px,7.6vw,104px)/.92 Georgia; letter-spacing:-.065em; margin:16px 0 22px }
+h2 { margin:0; font-size:clamp(32px,4vw,46px); line-height:1.12; letter-spacing:-.045em }
+figure { background:#20211b; border-radius:8px; padding:12px 12px 0; transform:rotate(2deg); box-shadow:0 10px 20px #44240420 }
+img { display:block; width:100%; aspect-ratio:1.94; object-fit:cover }
+figcaption { padding:9px 3px; color:#ffb061; font-size:11px }
+.panel,dialog { background:#fffdf8; border:1px solid var(--linea); border-radius:22px; padding:clamp(18px,3vw,38px); color:var(--tinta) }
+.panel { margin-top:12px }
+#ayuda,#detalle { margin:9px 0 22px; color:#51605a; font-size:15px }
+#mes { font-size:18px }
+#mes::first-letter { text-transform:uppercase }
+#anterior,#siguiente { border:1px solid var(--linea); padding:5px; width:42px; height:42px; font-size:20px }
+#dias { margin:14px 0 23px; display:flex; gap:8px }
+#dias button { flex:1; border:1px solid var(--linea); border-radius:14px; padding:10px 0; font-size:14px; text-transform:capitalize }
+#dias b { display:block; font:28px Georgia }
+.turno { border-top:1px solid var(--linea); padding:17px 0; flex-wrap:wrap }
+.turno strong { font-size:19px; font-weight:500; font-variant-numeric:tabular-nums }
+.acciones { gap:4px }
+footer { padding:34px 0; text-align:center }
+output:not(:empty) { display:block; background:#edf0e5; padding:16px; border-radius:12px }
+/* Formularios y mensajes se mantienen legibles con teclado o pantalla táctil. */
+dialog { width:min(430px,94%); box-shadow:0 15px 70px #11251f38 }
+dialog::backdrop { background:#12282099 }
+dialog h2 { font-size:37px; margin-right:20px }
+#cerrar { position:absolute; right:8px; top:6px; font-size:24px }
+label { display:block; margin-bottom:16px }
+input { display:block; width:100%; padding:12px; border:1px solid #8a958d; border-radius:9px; margin-top:4px }
+form button,#alternar { width:100% }
+#alternar { margin-top:8px }
+#error { color:#942112; margin:12px 0 }
+#aviso:not(:empty) { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); width:max-content; max-width:92%; padding:16px 22px; color:white; background:var(--tinta); border-radius:12px }
+@media(max-width:760px) {
+  header { flex-wrap:wrap; padding:13px 0; gap:6px }
+  .marca { font-size:30px }
+  nav { order:3; width:100%; justify-content:center; gap:0 }
+  nav button { font-size:14px; padding:10px 6px }
+  #portada { grid-template-columns:1fr; padding:24px 2%; gap:22px }
+  h1 { font-size:clamp(37px,10.6vw,68px); margin:10px 0 }
+  h1 br { display:none }
+  h1 em { white-space:nowrap }
+  .fila,.turno { flex-wrap:wrap }
+  #dias { gap:4px }
+  #dias button { font-size:12px }
+  #dias b { font-size:22px }
+  .acciones button { padding:11px 12px }
+  .turno strong { font-size:16px }
+  figure { padding:8px 8px 0 }
+  #sesion { font-size:14px }
+  #portada p { font-size:15px }
+}
